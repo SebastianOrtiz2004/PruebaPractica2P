@@ -1,0 +1,93 @@
+### Archivo de pruebas para API - CloudStore UTA
+### Usar con extensión REST Client de VS Code o similar
+
+@baseUrl = http://localhost:3000
+@token = tu_token_aqui
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Información de la API
+GET {{baseUrl}}/
+
+### ============================================
+### AUTENTICACIÓN
+### ============================================
+
+### Registrar nuevo usuario
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "usuario@example.com",
+  "password": "password123",
+  "name": "Juan Pérez"
+}
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "usuario@example.com",
+  "password": "password123"
+}
+
+### Obtener perfil (requiere token)
+GET {{baseUrl}}/api/auth/profile
+Authorization: Bearer {{token}}
+
+### ============================================
+### PRODUCTOS
+### ============================================
+
+### Listar productos (público)
+GET {{baseUrl}}/api/products
+
+### Obtener producto por ID (público)
+GET {{baseUrl}}/api/products/1
+
+### Crear producto (requiere token)
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Laptop Dell XPS 15",
+  "description": "Laptop de alto rendimiento con procesador Intel i7",
+  "price": 1299.99,
+  "stock": 10
+}
+
+### Crear otro producto
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Mouse Logitech MX Master",
+  "description": "Mouse inalámbrico ergonómico",
+  "price": 89.99,
+  "stock": 25
+}
+
+### ============================================
+### ACTUALIZAR Y ELIMINAR PRODUCTOS
+### ============================================
+
+### Actualizar producto (requiere token)
+PUT {{baseUrl}}/api/products/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Laptop Dell XPS 15 - Actualizada",
+  "description": "Laptop de alto rendimiento con procesador Intel i7 - Modelo 2025",
+  "price": 1399.99,
+  "stock": 15
+}
+
+### Eliminar producto (requiere token)
+DELETE {{baseUrl}}/api/products/1
+Authorization: Bearer {{token}}
+

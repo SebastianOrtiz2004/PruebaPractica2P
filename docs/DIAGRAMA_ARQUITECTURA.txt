@@ -1,0 +1,96 @@
+DIAGRAMA DE ARQUITECTURA - CloudStore UTA
+==========================================
+
+                    ┌─────────────────┐
+                    │   INTERNET      │
+                    │   (Público)     │
+                    └────────┬────────┘
+                             │
+                             │ HTTPS (443)
+                             │
+                    ┌────────▼────────┐
+                    │  Load Balancer  │
+                    │   (Público)     │
+                    │  Azure LB /     │
+                    │  GCP LB         │
+                    └────────┬────────┘
+                             │
+                             │
+        ┌────────────────────┴────────────────────┐
+        │                                         │
+        │    VNet/VPC: cloudstore-uta-vnet       │
+        │    CIDR: 10.0.0.0/16                   │
+        │    (Privado)                           │
+        │                                         │
+        │  ┌──────────────────────────────────┐  │
+        │  │  Subred-App: 10.0.1.0/24        │  │
+        │  │  (Pública dentro de VNet)       │  │
+        │  │                                  │  │
+        │  │  ┌────────────────────────────┐  │  │
+        │  │  │  App Service / VM /        │  │  │
+        │  │  │  Container                 │  │  │
+        │  │  │                            │  │  │
+        │  │  │  Node.js + Express         │  │  │
+        │  │  │  - Puerto 3000             │  │  │
+        │  │  │  - JWT Authentication       │  │  │
+        │  │  │  - Circuit Breaker          │  │  │
+        │  │  │  - API REST                 │  │  │
+        │  │  └────────────────────────────┘  │  │
+        │  │                                  │  │
+        │  │  NSG Rules:                      │  │
+        │  │  - Allow: 80, 443 from Internet │  │
+        │  │  - Allow: Outbound to Subred-   │  │
+        │  │    Datos (3306/5432)            │  │
+        │  └──────────────────────────────────┘  │
+        │                                         │
+        │  ┌──────────────────────────────────┐  │
+        │  │  Subred-Datos: 10.0.2.0/24       │  │
+        │  │  (Privada)                       │  │
+        │  │                                  │  │
+        │  │  ┌────────────────────────────┐  │  │
+        │  │  │  Managed Database         │  │  │
+        │  │  │  - MySQL/PostgreSQL       │  │  │
+        │  │  │  - Private Endpoint       │  │  │
+        │  │  │  - SSL/TLS Enabled        │  │  │
+        │  │  │  - Encryption at Rest     │  │  │
+        │  │  └────────────────────────────┘  │  │
+        │  │                                  │  │
+        │  │  Firewall Rules:                 │  │
+        │  │  - Allow: 10.0.1.0/24 → 3306    │  │
+        │  │  - Deny: All other traffic       │  │
+        │  │                                  │  │
+        │  │  NSG Rules:                      │  │
+        │  │  - Allow: Inbound from Subred-   │  │
+        │  │    App only (3306/5432)          │  │
+        │  │  - Deny: All other traffic       │  │
+        │  └──────────────────────────────────┘  │
+        │                                         │
+        └─────────────────────────────────────────┘
+
+LEGENDA:
+--------
+┌─────────────┐
+│  Componente │  Descripción
+├─────────────┼─────────────────────────────────────────────
+│  Público    │  Accesible desde Internet
+│  Privado    │  Solo accesible dentro de VNet
+│  ─────────  │  Conexión segura (SSL/TLS)
+│  ────────   │  Conexión privada (Private Endpoint)
+└─────────────┘
+
+FLUJO DE DATOS:
+---------------
+1. Cliente → HTTPS → Load Balancer → App Service
+2. App Service → Private Endpoint → Database (SSL/TLS)
+3. Database → Private Endpoint → App Service → Cliente
+
+SEGURIDAD:
+----------
+✓ HTTPS obligatorio (puerto 443)
+✓ Private Endpoint para BD (no accesible desde Internet)
+✓ Firewall rules restrictivas
+✓ SSL/TLS en tránsito
+✓ Cifrado en reposo
+✓ JWT para autenticación
+✓ Circuit Breaker para resiliencia
+

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudStore UTA - Tienda en Línea</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>CloudStore UTA</h1>
+            <nav class="nav">
+                <span id="user-info" class="user-info"></span>
+                <button id="login-btn" class="btn btn-primary">Iniciar Sesión</button>
+                <button id="register-btn" class="btn btn-secondary">Registrarse</button>
+                <button id="logout-btn" class="btn btn-danger" style="display: none;">Cerrar Sesión</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Login Modal -->
+            <div id="login-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&#215;</span>
+                    <h2>Iniciar Sesión</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email:</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Contraseña:</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                    </form>
+                    <div id="login-error" class="error-message"></div>
+                </div>
+            </div>
+
+            <!-- Register Modal -->
+            <div id="register-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&#215;</span>
+                    <h2>Registrarse</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Nombre:</label>
+                            <input type="text" id="register-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email:</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Contraseña:</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrarse</button>
+                    </form>
+                    <div id="register-error" class="error-message"></div>
+                </div>
+            </div>
+
+            <!-- Product Form (solo para usuarios autenticados) -->
+            <div id="product-form-section" class="product-form-section" style="display: none;">
+                <h2 id="form-title">Agregar Nuevo Producto</h2>
+                <form id="product-form">
+                    <input type="hidden" id="product-id" value="">
+                    <div class="form-group">
+                        <label for="product-name">Nombre:</label>
+                        <input type="text" id="product-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-description">Descripción:</label>
+                        <textarea id="product-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-price">Precio:</label>
+                            <input type="number" id="product-price" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-stock">Stock:</label>
+                            <input type="number" id="product-stock" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="btn btn-success" id="submit-btn">Agregar Producto</button>
+                        <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display: none;" onclick="cancelEdit()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Products Section -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2>Catálogo de Productos</h2>
+                    <button id="refresh-btn" class="btn btn-secondary">Actualizar</button>
+                </div>
+                <div id="loading" class="loading">Cargando productos...</div>
+                <div id="products-grid" class="products-grid"></div>
+                <div id="no-products" class="no-products" style="display: none;">
+                    <p>No hay productos disponibles.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 CloudStore UTA - Aplicaciones Distribuidas</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
